@@ -1,0 +1,18 @@
+# 只上傳：兩支程式、README、GitHub Pages 入口，以及 output/ 裡的圖片與網頁
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/transfer_network_analysis.py
+!/build_explorer.py
+!/output/
+
+/output/*
+!/output/*.png
+!/output/*.html
+!/output/README.md
+
+# 系統與快取檔
+.DS_Store
+__pycache__/
+*.pyc
