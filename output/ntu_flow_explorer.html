@@ -405,7 +405,7 @@ svg{
 .hitline:hover + .edge{opacity:1}
 .node circle{stroke:var(--paper-2);stroke-width:1.5;cursor:pointer;transition:opacity var(--dur-short) var(--ease)}
 .node text{
-  font-size:14px;
+  font-size:16.5px;
   fill:var(--ink);
   cursor:pointer;
   transition:opacity var(--dur-short) var(--ease);
@@ -418,12 +418,12 @@ svg{
 .center-label{
   font-family:var(--display);
   font-weight:700;
-  font-size:30px;
+  font-size:36px;
   letter-spacing:-0.028em;
   fill:var(--ink);
 }
-.side-title{font-size:15px;fill:var(--muted)}
-.empty-side{font-size:15px;fill:var(--faint)}
+.side-title{font-size:17px;fill:var(--muted)}
+.empty-side{font-size:17px;fill:var(--faint)}
 #ego{animation:fade var(--dur-short) var(--ease)}
 g[hidden]{display:none}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -791,7 +791,7 @@ const ringNodes = DATA.nodes.map((n,i)=>{
   const g = document.createElementNS(svgNS,"g");
   g.setAttribute("class","node"); g.setAttribute("tabindex","0"); g.setAttribute("role","button");
   g.setAttribute("aria-label", n.name);
-  const [x,y] = XY[i], a = ang[i]*180/Math.PI, flip = Math.cos(ang[i]) < 0, lr = R + 17;
+  const [x,y] = XY[i], a = ang[i]*180/Math.PI, flip = Math.cos(ang[i]) < 0, lr = R + 19;
   g.innerHTML = `<circle cx="${x}" cy="${y}" r="5"/>` +
     `<text transform="translate(${lr*Math.cos(ang[i])} ${lr*Math.sin(ang[i])}) rotate(${flip?a+180:a})" text-anchor="${flip?"end":"start"}" dominant-baseline="central">${short(i)}</text>`;
   g.querySelector("circle").style.fill = col(i);
@@ -905,7 +905,7 @@ function renderEgo(list){
     const n = arr.length;
     const colX = both ? 300 : 300;
     const baseX = both ? sgn*colX : sgn*colX;
-    const sp = Math.min(40, 880/Math.max(n-1,1));
+    const sp = Math.min(40, 920/Math.max(n-1,1));
     arr.forEach((e,k)=>{
       const j = isIn ? e.s : e.t;
       const y = (k-(n-1)/2)*sp;
@@ -921,15 +921,15 @@ function renderEgo(list){
       const anchor = sgn<0 ? "end" : "start";
       nodes += `<g class="node${on?" sel":""}${dimmed?" dim":""}" data-i="${j}" tabindex="0" role="button" aria-label="切換到${nm(j)}">` +
         `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" style="fill:${col(j)}"/>` +
-        `<text x="${(x+sgn*12).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central">${short(j)}<tspan fill="var(--faint)" font-family="var(--mono)" font-size="13"> ${e.n}</tspan></text></g>`;
+        `<text x="${(x+sgn*12).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central">${short(j)}<tspan fill="var(--faint)" font-family="var(--mono)" font-size="14"> ${e.n}</tspan></text></g>`;
     });
     if (!n) nodes += `<text class="empty-side" x="${sgn*300}" y="0" text-anchor="middle">沒有紀錄</text>`;
   }
   if (state.dir!=="out") side(inE, -1, true);
   if (state.dir!=="in") side(outE, 1, false);
 
-  const heads = (state.dir!=="out" ? `<text class="side-title" x="-300" y="-472" text-anchor="middle">從這些系進來（${inE.length}）</text>` : "") +
-                (state.dir!=="in" ? `<text class="side-title" x="300" y="-472" text-anchor="middle">去了這些系（${outE.length}）</text>` : "");
+  const heads = (state.dir!=="out" ? `<text class="side-title" x="-300" y="-484" text-anchor="middle">從這些系進來（${inE.length}）</text>` : "") +
+                (state.dir!=="in" ? `<text class="side-title" x="300" y="-484" text-anchor="middle">去了這些系（${outE.length}）</text>` : "");
   $("ego").innerHTML = heads + `<g>${edges}</g><g>${nodes}</g>` +
     `<circle cx="0" cy="0" r="26" style="fill:${col(c)}" stroke="var(--paper-2)" stroke-width="3"/>` +
     `<text class="center-label" x="0" y="62" text-anchor="middle">${esc(nm(c))}</text>` +
