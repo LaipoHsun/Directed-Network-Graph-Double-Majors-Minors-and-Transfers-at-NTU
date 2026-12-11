@@ -9,8 +9,11 @@
 
 - 選一個科系，看過去有哪些系的人申請進來、這個系的人又申請去了哪裡。
 - 點一條路徑，逐筆查看學年、是否錄取、GPA、相關課程與心得。
+- 右上角可切換深色模式，選擇會記在瀏覽器裡；沒選過就跟著系統設定。
 
 所有圖片與說明都在 [`output/`](output/)。
+
+網頁的視覺沿用 [Hallmark](https://github.com/Nutlope/hallmark)（MIT）的 Cobalt 設計語彙：OKLCH 色彩權杖、髮絲分隔線、單一鈷藍訊號色，動態只用 transform 與 opacity。
 
 ---
 
